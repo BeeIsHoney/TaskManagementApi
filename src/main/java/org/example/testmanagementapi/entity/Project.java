@@ -28,4 +28,9 @@ public class Project {
 
     @OneToMany(mappedBy = "project")
     private List<Tasks> tasks = new ArrayList<>();
+
+    public Project(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
 }
