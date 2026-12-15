@@ -28,8 +28,13 @@ public class ProjectService {
         return projectDao.findById(id).orElseThrow(() -> new RuntimeException("Can't find id"));
     }
 
-    public List<Project> findAllProject(){
-        return projectDao.findAll();
+    public ProjectResponse getProjectById(Long id){
+        Project project = projectDao.findById(id).orElseThrow(() -> new RuntimeException("Can't find id"));
+        return ProjectMapper.toResponse(project);
+    }
+
+    public List<ProjectResponse> findAllProject(){
+        return ProjectMapper.toResponseList(projectDao.findAll());
     }
 
     public ProjectResponse editProject(Long id, UpdateProjectRequest request){
