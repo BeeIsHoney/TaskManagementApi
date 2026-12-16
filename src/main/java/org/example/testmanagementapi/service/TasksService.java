@@ -32,6 +32,10 @@ public class TasksService {
         return TaskMapper.response(saveTask);
     }
 
+    public List<TaskResponse> findByProjectId(Long id){
+        return taskDao.findAllByProject_id(id);
+    }
+
     public Tasks findById(Long id){
         return taskDao.findById(id).orElseThrow(() -> new RuntimeException("Can't find task"));
     }

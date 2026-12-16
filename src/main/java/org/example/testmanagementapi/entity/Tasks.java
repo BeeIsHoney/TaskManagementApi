@@ -34,10 +34,9 @@ public class Tasks {
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
 
-    public Tasks(String title, String description, TaskPriority taskPriority,  LocalDate dueDate) {
+    public Tasks(String title, String description,  LocalDate dueDate) {
         this.title = title;
         this.description = description;
-        this.taskPriority = taskPriority;
         this.dueDate = dueDate;
     }
 }

@@ -27,7 +27,6 @@ public class TaskMapper {
       return  new Tasks(
                 request.title(),
                 request.description(),
-                request.priority(),
                 request.dueDate()
         );
     }

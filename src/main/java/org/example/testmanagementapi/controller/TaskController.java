@@ -1,5 +1,6 @@
 package org.example.testmanagementapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.testmanagementapi.Mapper.TaskMapper;
 import org.example.testmanagementapi.dto.CreateTaskRequest;
@@ -25,18 +26,23 @@ public class TaskController {
         return ResponseEntity.status(HttpStatus.OK).body(tasksService.getById(id));
     }
 
+    @GetMapping("/project/{id}")
+    public ResponseEntity<List<TaskResponse>> findByProjectId(@PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).body(tasksService.findByProjectId(id));
+    }
+
     @GetMapping
     public ResponseEntity<List<TaskResponse>> findAll(){
         return ResponseEntity.status(HttpStatus.OK).body(tasksService.getAllTask());
     }
 
     @PostMapping("/{id}")
-    public ResponseEntity<TaskResponse> createTask( @PathVariable Long id ,@RequestBody CreateTaskRequest request){
-        return ResponseEntity.status(HttpStatus.OK).body(tasksService.createTask(id,request));
+    public ResponseEntity<TaskResponse> createTask( @PathVariable Long id ,@RequestBody @Valid CreateTaskRequest request){
+        return ResponseEntity.status(HttpStatus.CREATED).body(tasksService.createTask(id,request));
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<TaskResponse> editTask(@PathVariable Long id , @RequestBody UpdateTaskRequest request){
+    public ResponseEntity<TaskResponse> editTask(@PathVariable Long id , @RequestBody @Valid UpdateTaskRequest request){
         return ResponseEntity.status(HttpStatus.OK).body(tasksService.editTask(id,request));
     }
 
