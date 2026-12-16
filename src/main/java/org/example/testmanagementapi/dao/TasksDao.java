@@ -8,4 +8,5 @@ import java.util.List;
 public interface TasksDao extends JpaRepository<Tasks,Long> {
 
     List<Tasks> findAllByProject_id(Long projectId);
+    boolean  existsByProject_id(Long id);
 }
