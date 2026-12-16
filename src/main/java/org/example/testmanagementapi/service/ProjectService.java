@@ -29,8 +29,7 @@ public class ProjectService {
     }
 
     public ProjectResponse getProjectById(Long id){
-        Project project = projectDao.findById(id).orElseThrow(() -> new RuntimeException("Can't find id"));
-        return ProjectMapper.toResponse(project);
+        return ProjectMapper.toResponse(findProjectById(id));
     }
 
     public List<ProjectResponse> findAllProject(){

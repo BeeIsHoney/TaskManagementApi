@@ -1,4 +1,6 @@
 package org.example.testmanagementapi.dto;
 
-public record CreateProjectRequest(String name,String description) {
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateProjectRequest(@NotBlank String name, String description) {
 }
