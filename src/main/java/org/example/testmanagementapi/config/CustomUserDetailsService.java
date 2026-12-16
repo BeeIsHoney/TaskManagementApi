@@ -7,7 +7,9 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
 
+@Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -15,12 +17,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        AppUser user = userDao.findByUserName(username).orElseThrow(() ->  new RuntimeException("Can't find userName"));
+        AppUser user = userDao.findByUserName(username).orElseThrow(() ->  new UsernameNotFoundException("Can't find userName"));
 
         return User.withUsername(user.getUserName())
                 .password(user.getPassword())
                 .roles(user.getRole().name())
-                .disabled(!user.getEnabled())
+                .disabled(!Boolean.TRUE.equals(user.getEnabled()))
                 .build();
     }
 }
