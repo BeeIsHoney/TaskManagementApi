@@ -8,6 +8,7 @@ import org.example.testmanagementapi.dto.TaskResponse;
 import org.example.testmanagementapi.dto.UpdateTaskRequest;
 import org.example.testmanagementapi.entity.Project;
 import org.example.testmanagementapi.entity.Tasks;
+import org.example.testmanagementapi.exception.TaskNotFoundException;
 import org.springframework.scheduling.config.Task;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +41,7 @@ public class TasksService {
     }
 
     public Tasks findById(Long id){
-        return taskDao.findById(id).orElseThrow(() -> new RuntimeException("Can't find task"));
+        return taskDao.findById(id).orElseThrow(() -> new TaskNotFoundException("Can't find task"));
     }
 
     public TaskResponse getById(Long id){
