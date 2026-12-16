@@ -32,7 +32,7 @@ public class ProjectController {
         return ResponseEntity.status(HttpStatus.OK).body(projectResponse);
     }
 
-    @GetMapping("/projects")
+    @GetMapping
     public ResponseEntity<List<ProjectResponse>> findAll(){
         List<ProjectResponse> projects = projectService.findAllProject();
         return ResponseEntity.status(HttpStatus.OK).body(projects);
