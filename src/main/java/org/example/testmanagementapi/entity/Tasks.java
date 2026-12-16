@@ -33,4 +33,11 @@ public class Tasks {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
+
+    public Tasks(String title, String description, TaskPriority taskPriority,  LocalDate dueDate) {
+        this.title = title;
+        this.description = description;
+        this.taskPriority = taskPriority;
+        this.dueDate = dueDate;
+    }
 }

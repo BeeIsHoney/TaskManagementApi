@@ -1,12 +1,11 @@
 package org.example.testmanagementapi.controller;
 
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.example.testmanagementapi.Mapper.ProjectMapper;
 import org.example.testmanagementapi.dto.CreateProjectRequest;
 import org.example.testmanagementapi.dto.ProjectResponse;
 import org.example.testmanagementapi.dto.UpdateProjectRequest;
-import org.example.testmanagementapi.entity.Project;
 import org.example.testmanagementapi.service.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,25 +20,25 @@ public class ProjectController {
 
     private final ProjectService projectService;
 
-    @PostMapping("/project")
-    public ResponseEntity<ProjectResponse> createProject(@RequestBody CreateProjectRequest request){
+    @PostMapping
+    public ResponseEntity<ProjectResponse> createProject(@RequestBody @Valid CreateProjectRequest request){
         ProjectResponse projectResponse = projectService.createProject(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(projectResponse);
     }
 
-    @GetMapping("/project/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ProjectResponse> findById(@PathVariable Long id){
         ProjectResponse projectResponse = projectService.getProjectById(id);
-        return ResponseEntity.status(HttpStatus.FOUND).body(projectResponse);
+        return ResponseEntity.status(HttpStatus.OK).body(projectResponse);
     }
 
-    @GetMapping("/project/projects")
+    @GetMapping("/projects")
     public ResponseEntity<List<ProjectResponse>> findAll(){
         List<ProjectResponse> projects = projectService.findAllProject();
-        return ResponseEntity.status(HttpStatus.FOUND).body(projects);
+        return ResponseEntity.status(HttpStatus.OK).body(projects);
     }
 
-    @PatchMapping("/project/edit/{id}")
+    @PatchMapping("/{id}")
     public ResponseEntity<ProjectResponse> editProject(@PathVariable Long id, @RequestBody UpdateProjectRequest request){
 
         ProjectResponse projectResponse = projectService.editProject(id,request);
@@ -47,7 +46,7 @@ public class ProjectController {
         return ResponseEntity.status(HttpStatus.OK).body(projectResponse);
     }
 
-    @DeleteMapping("/project/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id){
         projectService.deleteProject(id);
         return ResponseEntity.noContent().build();
