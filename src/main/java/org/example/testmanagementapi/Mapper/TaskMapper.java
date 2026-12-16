@@ -24,11 +24,18 @@ public class TaskMapper {
     }
 
     public static Tasks toEntity(CreateTaskRequest request){
-      return  new Tasks(
+      Tasks task =  new Tasks(
                 request.title(),
                 request.description(),
                 request.dueDate()
         );
+
+        if (request.priority() != null) {
+            task.setTaskPriority(request.priority());
+        }
+
+        return task;
+
     }
 
     public static List<TaskResponse> responseList(List<Tasks> tasks){

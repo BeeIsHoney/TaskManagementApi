@@ -32,8 +32,11 @@ public class TasksService {
         return TaskMapper.response(saveTask);
     }
 
+    @Transactional(readOnly = true)
     public List<TaskResponse> findByProjectId(Long id){
-        return taskDao.findAllByProject_id(id);
+        return TaskMapper.responseList(
+                taskDao.findAllByProject_id(id)
+        );
     }
 
     public Tasks findById(Long id){
