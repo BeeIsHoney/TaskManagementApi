@@ -2,6 +2,8 @@ package org.example.testmanagementapi.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.example.testmanagementapi.dto.LoginRequest;
+import org.example.testmanagementapi.dto.LoginResponse;
 import org.example.testmanagementapi.dto.RegisterRequest;
 import org.example.testmanagementapi.dto.UserResponse;
 import org.example.testmanagementapi.service.AuthService;
@@ -25,5 +27,12 @@ public class AuthController {
             ){
             return  ResponseEntity.status(HttpStatus.CREATED)
                     .body(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request
+            ){
+        return  ResponseEntity.ok(authService.login(request));
     }
 }
