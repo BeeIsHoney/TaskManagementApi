@@ -9,6 +9,7 @@ import org.example.testmanagementapi.dto.UpdateProjectRequest;
 import org.example.testmanagementapi.service.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,9 +22,9 @@ public class ProjectController {
     private final ProjectService projectService;
 
     @PostMapping
-    public ResponseEntity<ProjectResponse> createProject(@RequestBody @Valid CreateProjectRequest request){
-        ProjectResponse projectResponse = projectService.createProject(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(projectResponse);
+    public ResponseEntity<ProjectResponse> createProject(@RequestBody @Valid CreateProjectRequest request, Authentication authentication){
+        String userName = authentication.getName();
+        return ResponseEntity.status(HttpStatus.CREATED).body(projectService.createProject(request,userName));
     }
 
     @GetMapping("/{id}")

@@ -38,4 +38,7 @@ public class AppUser {
     private Boolean enabled = true;
 
     private LocalDateTime createdAt  = LocalDateTime.now();
+
+
+
 }

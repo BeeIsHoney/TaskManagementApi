@@ -26,6 +26,10 @@ public class Project {
     private LocalDateTime createdAt = LocalDateTime.now();
     private LocalDateTime updatedAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ower_id")
+    private AppUser owner;
+
     @OneToMany(mappedBy = "project")
     private List<Tasks> tasks = new ArrayList<>();
 

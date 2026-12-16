@@ -16,6 +16,12 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
 
     public UserResponse register(RegisterRequest request){
+        if(appUserDao.existsByUserName(request.username())){
+            throw new RuntimeException("user already exist");
+        }
+        if(appUserDao.existsByEmail(request.email())){
+            throw new RuntimeException("email already exist");
+        }
         AppUser  user = new AppUser();
         user.setUserName(request.username());
         user.setEmail(request.email());

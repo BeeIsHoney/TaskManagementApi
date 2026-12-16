@@ -2,11 +2,13 @@ package org.example.testmanagementapi.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.testmanagementapi.Mapper.ProjectMapper;
+import org.example.testmanagementapi.dao.AppUserDao;
 import org.example.testmanagementapi.dao.ProjectDao;
 import org.example.testmanagementapi.dao.TasksDao;
 import org.example.testmanagementapi.dto.CreateProjectRequest;
 import org.example.testmanagementapi.dto.ProjectResponse;
 import org.example.testmanagementapi.dto.UpdateProjectRequest;
+import org.example.testmanagementapi.entity.AppUser;
 import org.example.testmanagementapi.entity.Project;
 import org.example.testmanagementapi.exception.ProjectHasTaskException;
 import org.example.testmanagementapi.exception.ProjectNotFoundException;
@@ -23,9 +25,12 @@ public class ProjectService {
 
     private final ProjectDao projectDao;
     private final TasksDao tasksDao;
+    private final AppUserDao userDao;
 
-    public ProjectResponse createProject(CreateProjectRequest request){
+    public ProjectResponse createProject(CreateProjectRequest request,String userName){
+        AppUser user = userDao.findByUserName(userName).orElseThrow(() -> new RuntimeException("Can't find Username"));
         Project project = ProjectMapper.toEntity(request);
+        project.setOwner(user);
         Project savedProject = projectDao.save(project);
         return ProjectMapper.toResponse(savedProject);
 
